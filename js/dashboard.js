@@ -772,6 +772,15 @@ function renderTable(filterJorong = '', searchQuery = '', filterBulan = '', filt
                 const stresStr = Array.isArray(s.stress) ? (s.stress.length > 0 ? s.stress.join(', ') : 'Tidak Ada') : (s.stress === 'ya' ? 'Ya' : 'Tidak Ada');
                 const riwHtStr = s.riwayatHT === 'ya' ? 'Ya' : 'Tidak';
                 const obatHtStr = s.minumObatHT === 'ya' ? 'Ya' : 'Tidak';
+                const keteraturanMap = { teratur: 'Teratur', tidak_teratur: 'Tidak Teratur', tidak_minum: 'Tidak Minum' };
+                const keteraturanStr = keteraturanMap[s.keteraturanObat] || (s.minumObatHT === 'ya' ? 'Teratur' : '-');
+                const terapiArr = Array.isArray(s.terapiSaatIni) ? [...s.terapiSaatIni] : [];
+                if (s.terapiSaatIniLainnya) terapiArr.push(s.terapiSaatIniLainnya);
+                const terapiStr = terapiArr.length > 0 ? terapiArr.join(', ') : '-';
+                const kehamilanMap = { ya: 'Hamil', riwayat: 'Riw. HT Hamil', tidak: '' };
+                const kbMap = { hormonal: 'Pil KB Hormonal', suntik_implan: 'Suntik/Implan', non_hormonal: 'Non-Hormonal', tidak: '' };
+                const femParts = [kehamilanMap[s.kehamilan] || '', kbMap[s.kontrasepsi] || ''].filter(Boolean);
+                const femStr = femParts.length > 0 ? femParts.join(' / ') : '-';
                 
                 const penyertaStr = s.penyakitPenyerta || '-';
 
@@ -779,7 +788,8 @@ function renderTable(filterJorong = '', searchQuery = '', filterBulan = '', filt
                 let edukasi = [];
                 if (s.edukasi && s.edukasi.hipertensi) edukasi.push('Penjelasan HT');
                 if (s.edukasi && s.edukasi.dashDiet) edukasi.push('DASH Diet');
-                if (s.edukasi && s.edukasi.aktivitas) edukasi.push('Akt. Fisik');
+                if (s.edukasi && s.edukasi.aktivitas) edukasi.push('Akt. Fisik & Olahraga');
+                if (s.edukasi && s.edukasi.merokok) edukasi.push('Edukasi Merokok');
                 if (s.edukasi && s.edukasi.alkohol) edukasi.push('Batas Alkohol');
                 const eduStr = edukasi.length > 0 ? edukasi.map(str => `<div><small style="color:var(--success);">✓ ${str}</small></div>`).join('') : '-';
 
@@ -812,6 +822,9 @@ function renderTable(filterJorong = '', searchQuery = '', filterBulan = '', filt
                     <td style="font-size: 0.85em;">${stresStr}</td>
                     <td style="font-size: 0.85em;">${riwHtStr}</td>
                     <td style="font-size: 0.85em;">${obatHtStr}</td>
+                    <td style="font-size: 0.85em;">${keteraturanStr}</td>
+                    <td style="font-size: 0.85em;">${terapiStr}</td>
+                    <td style="font-size: 0.85em;">${femStr}</td>
                     <td style="font-size: 0.85em;">${komorStr}</td>
                     <td style="font-size: 0.85em;">${kompStr}</td>
                     <td style="font-size: 0.85em;">${penyertaStr}</td>
@@ -963,7 +976,7 @@ function handleExcelImport(e) {
                         merokok: checkStrMerokok(row['Merokok (Aktif/Pasif/Tidak)']),
                         polaGaram: checkStr(row['Konsumsi Garam Berlebih (Ya/Tidak)']),
                         alkohol: checkStr(row['Konsumsi Alkohol (Ya/Tidak)']),
-                        aktivitasFisik: checkStr(row['Kurang Aktivitas Fisik (Ya/Tidak)']) === 'ya' ? 'rare' : 'active',
+                        aktivitasFisik: checkStr(row['Kurang Aktivitas Fisik dan Olahraga (Ya/Tidak)'] || row['Kurang Aktivitas Fisik (Ya/Tidak)']) === 'ya' ? 'rare' : 'active',
                         stress: (row['Faktor Stress'] || row['Stress (Ya/Tidak)'] || row['Stress'] || '').toString().split(',').map(x => x.trim()).filter(Boolean),
                         riwayatKeluarga: checkStr(row['Riwayat Keluarga / Genetik HT (Ya/Tidak)']) === 'ya' ? 'yes' : 'no',
                         riwayatHT: checkStr(row['Riwayat Hipertensi (Ya/Tidak)']), 
@@ -1078,9 +1091,16 @@ function handleExcelExport() {
         let edukasiExport = [];
         if (s.edukasi?.hipertensi) edukasiExport.push('Penjelasan HT');
         if (s.edukasi?.dashDiet) edukasiExport.push('DASH Diet');
-        if (s.edukasi?.aktivitas) edukasiExport.push('Akt. Fisik');
+        if (s.edukasi?.aktivitas) edukasiExport.push('Aktivitas Fisik & Olahraga');
+        if (s.edukasi?.merokok) edukasiExport.push('Edukasi Merokok');
         if (s.edukasi?.alkohol) edukasiExport.push('Batas Alkohol');
         const eduExportStr = edukasiExport.length > 0 ? edukasiExport.join(', ') : '-';
+
+        const terapiExportArr = Array.isArray(s.terapiSaatIni) ? [...s.terapiSaatIni] : [];
+        if (s.terapiSaatIniLainnya) terapiExportArr.push(s.terapiSaatIniLainnya);
+        const keteraturanExportMap = { teratur: 'Teratur', tidak_teratur: 'Tidak Teratur', tidak_minum: 'Tidak Minum Obat' };
+        const kehamilanExportMap = { ya: 'Sedang Hamil', riwayat: 'Riwayat HT Kehamilan/Preeklampsia', tidak: 'Tidak Hamil' };
+        const kbExportMap = { hormonal: 'Pil KB Kombinasi/Hormonal', suntik_implan: 'KB Suntik/Implan', non_hormonal: 'IUD/Non-Hormonal', tidak: 'Tidak Menggunakan' };
 
         return {
             'No': i + 1,
@@ -1103,6 +1123,10 @@ function handleExcelExport() {
             // Status Hipertensi & Komplikasi
             'Riwayat Hipertensi (Ya/Tidak)': s.riwayatHT === 'ya' ? 'Ya' : 'Tidak',
             'Rutin Minum Obat HT (Ya/Tidak)': s.minumObatHT === 'ya' ? 'Ya' : 'Tidak',
+            'Keteraturan Minum Obat': keteraturanExportMap[s.keteraturanObat] || (s.minumObatHT === 'ya' ? 'Teratur' : 'Tidak Minum Obat'),
+            'Obat / Terapi Dijalani Saat Ini': terapiExportArr.length > 0 ? terapiExportArr.join(', ') : '-',
+            'Status Kehamilan': kehamilanExportMap[s.kehamilan] || '-',
+            'Penggunaan Kontrasepsi': kbExportMap[s.kontrasepsi] || '-',
             'Komorbid (Ketik: Diabetes / Ginjal / Jantung)': (Array.isArray(s.komorbiditas) && s.komorbiditas.length > 0) ? s.komorbiditas.join(', ') : '-',
             'Komplikasi (Ketik: Stroke / Ginjal / Mata / Jantung)': (Array.isArray(s.komplikasiHT) && s.komplikasiHT.length > 0) ? s.komplikasiHT.join(', ') : '-',
             'Penyakit Penyerta Lainnya': s.penyakitPenyerta || '-',
@@ -1113,7 +1137,7 @@ function handleExcelExport() {
             'Merokok (Aktif/Pasif/Tidak)': s.merokok === 'active' ? 'Aktif' : (s.merokok === 'passive' ? 'Pasif' : 'Tidak'),
             'Konsumsi Garam Berlebih (Ya/Tidak)': s.polaGaram === 'high' ? 'Ya' : 'Tidak',
             'Konsumsi Alkohol (Ya/Tidak)': s.alkohol === 'ya' ? 'Ya' : 'Tidak',
-            'Kurang Aktivitas Fisik (Ya/Tidak)': s.aktivitasFisik === 'rare' ? 'Ya' : 'Tidak',
+            'Kurang Aktivitas Fisik dan Olahraga (Ya/Tidak)': s.aktivitasFisik === 'rare' ? 'Ya' : 'Tidak',
             'Faktor Stress': Array.isArray(s.stress) ? s.stress.join(', ') : (s.stress || ''),
             
             // Output Sistem Tambahan
@@ -1129,6 +1153,8 @@ function handleExcelExport() {
                 return (s.hasil?.komplikasiList || []).join(', ') || '-';
             })(),
             'Skor Risiko': (s.hasil?.riskScore !== undefined && s.hasil?.riskScore !== null) ? s.hasil.riskScore : 0,
+            'Rujukan Segera (Darurat)': (s.hasil?.rekomendasi?.rujukan?.segera || []).join('; ') || '-',
+            'Rujukan Lainnya (Non-Darurat)': (s.hasil?.rekomendasi?.rujukan?.lainnya || []).join('; ') || '-',
             'Edukasi Diberikan': eduExportStr
         };
     });
@@ -2527,6 +2553,16 @@ window.showInfoWarga = function(patientId) {
     const komorbidStr = Array.isArray(latestScreening?.komorbiditas) ? latestScreening.komorbiditas.join(', ') : (latestScreening?.komorbiditas || '-');
     const obatStr = latestScreening?.obatAntihipertensi || '-';
     const penyertaStr = latestScreening?.penyakitPenyerta || '-';
+    const keteraturanInfoMap = { teratur: 'Teratur', tidak_teratur: 'Tidak Teratur', tidak_minum: 'Tidak Minum Obat' };
+    const keteraturanInfoStr = keteraturanInfoMap[latestScreening?.keteraturanObat] || (latestScreening?.minumObatHT === 'ya' ? 'Teratur' : '-');
+    const terapiInfoArr = Array.isArray(latestScreening?.terapiSaatIni) ? [...latestScreening.terapiSaatIni] : [];
+    if (latestScreening?.terapiSaatIniLainnya) terapiInfoArr.push(latestScreening.terapiSaatIniLainnya);
+    const terapiInfoStr = terapiInfoArr.length > 0 ? terapiInfoArr.join(', ') : '-';
+    const kehamilanInfoMap = { ya: 'Sedang Hamil', riwayat: 'Riwayat HT Kehamilan / Preeklampsia', tidak: 'Tidak Hamil' };
+    const kbInfoMap = { hormonal: 'Pil KB Kombinasi / Hormonal', suntik_implan: 'KB Suntik / Implan', non_hormonal: 'IUD / Non-Hormonal', tidak: 'Tidak Menggunakan' };
+    const femaleRowsHtml = patient.jenisKelamin === 'female' ? `
+                    <tr><td style="padding: 4px 0; color: var(--text-secondary);">Status Kehamilan</td><td>: ${kehamilanInfoMap[latestScreening?.kehamilan] || '-'}</td></tr>
+                    <tr><td style="padding: 4px 0; color: var(--text-secondary);">Kontrasepsi</td><td>: ${kbInfoMap[latestScreening?.kontrasepsi] || '-'}</td></tr>` : '';
 
     const html = `
         <div style="display: grid; grid-template-columns: 1fr; gap: 16px;">
@@ -2549,6 +2585,8 @@ window.showInfoWarga = function(patientId) {
                     <tr><td style="width: 150px; padding: 4px 0; color: var(--text-secondary);">Komorbiditas</td><td>: <b>${komorbidStr || '-'}</b></td></tr>
                     <tr><td style="padding: 4px 0; color: var(--text-secondary);">Penyakit Lainnya</td><td>: ${penyertaStr}</td></tr>
                     <tr><td style="padding: 4px 0; color: var(--text-secondary);">Obat Antihipertensi</td><td>: <b style="color: var(--warning);">${obatStr}</b></td></tr>
+                    <tr><td style="padding: 4px 0; color: var(--text-secondary);">Keteraturan Obat</td><td>: ${keteraturanInfoStr}</td></tr>
+                    <tr><td style="padding: 4px 0; color: var(--text-secondary);">Terapi Saat Ini</td><td>: ${terapiInfoStr}</td></tr>${femaleRowsHtml}
                 </table>
             </div>
 

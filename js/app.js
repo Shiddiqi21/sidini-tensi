@@ -163,6 +163,9 @@ document.addEventListener('DOMContentLoaded', () => {
             const genderRadio = form.querySelector(`input[name="jenisKelamin"][value="${patient.jenisKelamin}"]`);
             if (genderRadio) genderRadio.checked = true;
         }
+        if (typeof window.updateFemaleHistoryVisibility === 'function') {
+            window.updateFemaleHistoryVisibility(patient.jenisKelamin);
+        }
 
         // Update profile card display
         updatePatientProfileCard(patient);
@@ -360,6 +363,19 @@ document.addEventListener('DOMContentLoaded', () => {
         r.addEventListener('change', checkShowExtraBP);
     });
 
+    // Keteraturan Minum Obat auto-sync dengan Sedang Minum Obat Antihipertensi
+    const keteraturanSelect = document.getElementById('keteraturanObat');
+    form.querySelectorAll('input[name="minumObatHT"]').forEach(r => {
+        r.addEventListener('change', () => {
+            if (!keteraturanSelect) return;
+            if (r.value === 'ya' && r.checked) {
+                if (keteraturanSelect.value === 'tidak_minum') keteraturanSelect.value = 'teratur';
+            } else if (r.value === 'tidak' && r.checked) {
+                keteraturanSelect.value = 'tidak_minum';
+            }
+        });
+    });
+
     // ===== FORM SUBMISSION =====
     form.addEventListener('submit', (e) => {
         e.preventDefault();
@@ -405,7 +421,7 @@ document.addEventListener('DOMContentLoaded', () => {
         for (let [key, value] of formData.entries()) {
             if (['beratBadan', 'tinggiBadan', 'sistolik', 'diastolik'].includes(key)) {
                 data[key] = parseFloat(value) || 0;
-            } else if (['komplikasiHT', 'komorbiditas', 'stress'].includes(key)) {
+            } else if (['komplikasiHT', 'komorbiditas', 'stress', 'terapiSaatIni'].includes(key)) {
                 // Ignore here, will handle array below
             } else {
                 data[key] = value;
@@ -415,6 +431,11 @@ document.addEventListener('DOMContentLoaded', () => {
         data.komplikasiHT = Array.from(form.querySelectorAll('input[name="komplikasiHT"]:checked')).map(cb => cb.value);
         data.komorbiditas = Array.from(form.querySelectorAll('input[name="komorbiditas"]:checked')).map(cb => cb.value);
         data.stress = Array.from(form.querySelectorAll('input[name="stress"]:checked')).map(cb => cb.value);
+        data.terapiSaatIni = Array.from(form.querySelectorAll('input[name="terapiSaatIni"]:checked')).map(cb => cb.value);
+        data.terapiSaatIniLainnya = document.getElementById('terapiSaatIniLainnya')?.value?.trim() || '';
+        data.keteraturanObat = document.getElementById('keteraturanObat')?.value || (data.minumObatHT === 'ya' ? 'teratur' : 'tidak_minum');
+        data.kehamilan = data.jenisKelamin === 'female' ? (document.getElementById('kehamilan')?.value || 'tidak') : 'tidak';
+        data.kontrasepsi = data.jenisKelamin === 'female' ? (document.getElementById('kontrasepsi')?.value || 'tidak') : 'tidak';
 
         const umurVal = parseFloat(document.getElementById('umur')?.value) || 0;
         const umurUnit = document.getElementById('umurUnit')?.value || 'tahun';
@@ -448,10 +469,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
         // Edukasi checkboxes
         data.edukasi = {
-            hipertensi: form.querySelector('input[name="edu_hipertensi"]').checked,
-            dashDiet: form.querySelector('input[name="edu_dashDiet"]').checked,
-            aktivitas: form.querySelector('input[name="edu_aktivitas"]').checked,
-            alkohol: form.querySelector('input[name="edu_alkohol"]').checked
+            hipertensi: form.querySelector('input[name="edu_hipertensi"]')?.checked || false,
+            dashDiet: form.querySelector('input[name="edu_dashDiet"]')?.checked || false,
+            aktivitas: form.querySelector('input[name="edu_aktivitas"]')?.checked || false,
+            merokok: form.querySelector('input[name="edu_merokok"]')?.checked || false,
+            alkohol: form.querySelector('input[name="edu_alkohol"]')?.checked || false
         };
 
         currentFormData = data;
@@ -546,6 +568,22 @@ document.addEventListener('DOMContentLoaded', () => {
         document.getElementById('followup-list').innerHTML = result.rekomendasi.followUp.map(r =>
             `<div class="followup-item">${r}</div>`
         ).join('');
+
+        // Kriteria Rujukan (Segera & Lainnya / Non-Darurat)
+        const rujSegeraEl = document.getElementById('rujukan-segera-list');
+        const rujLainnyaEl = document.getElementById('rujukan-lainnya-list');
+        const rujSegera = result.rekomendasi.rujukan?.segera || [];
+        const rujLainnya = result.rekomendasi.rujukan?.lainnya || [];
+        if (rujSegeraEl) {
+            rujSegeraEl.innerHTML = rujSegera.length > 0
+                ? rujSegera.map(r => `<div class="rekomendasi-item" style="border-left-color: var(--danger); background: #fff5f5; color: #991b1b;">${r}</div>`).join('')
+                : `<div style="font-size: 0.88rem; color: var(--text-muted); font-style: italic;">Tidak ada indikasi rujukan segera (darurat) saat ini.</div>`;
+        }
+        if (rujLainnyaEl) {
+            rujLainnyaEl.innerHTML = rujLainnya.length > 0
+                ? rujLainnya.map(r => `<div class="rekomendasi-item" style="border-left-color: var(--warning); background: #fffbeb; color: #92400e;">${r}</div>`).join('')
+                : `<div style="font-size: 0.88rem; color: var(--text-muted); font-style: italic;">Tidak ada indikasi rujukan non-darurat saat ini.</div>`;
+        }
     }
 
     function getImtStatClass(kategori) {
@@ -583,7 +621,7 @@ document.addEventListener('DOMContentLoaded', () => {
         for (let [key, value] of formData.entries()) {
             if (['beratBadan', 'tinggiBadan', 'sistolik', 'diastolik'].includes(key)) {
                 data[key] = parseFloat(value) || 0;
-            } else if (['komplikasiHT', 'komorbiditas', 'stress'].includes(key)) {
+            } else if (['komplikasiHT', 'komorbiditas', 'stress', 'terapiSaatIni'].includes(key)) {
                 // Ignore here, will collect as array below
             } else {
                 data[key] = value;
@@ -593,6 +631,11 @@ document.addEventListener('DOMContentLoaded', () => {
         data.komplikasiHT = Array.from(form.querySelectorAll('input[name="komplikasiHT"]:checked')).map(cb => cb.value);
         data.komorbiditas = Array.from(form.querySelectorAll('input[name="komorbiditas"]:checked')).map(cb => cb.value);
         data.stress = Array.from(form.querySelectorAll('input[name="stress"]:checked')).map(cb => cb.value);
+        data.terapiSaatIni = Array.from(form.querySelectorAll('input[name="terapiSaatIni"]:checked')).map(cb => cb.value);
+        data.terapiSaatIniLainnya = document.getElementById('terapiSaatIniLainnya')?.value?.trim() || '';
+        data.keteraturanObat = document.getElementById('keteraturanObat')?.value || (data.minumObatHT === 'ya' ? 'teratur' : 'tidak_minum');
+        data.kehamilan = data.jenisKelamin === 'female' ? (document.getElementById('kehamilan')?.value || 'tidak') : 'tidak';
+        data.kontrasepsi = data.jenisKelamin === 'female' ? (document.getElementById('kontrasepsi')?.value || 'tidak') : 'tidak';
 
         const umurVal = parseFloat(document.getElementById('umur')?.value) || 0;
         const umurUnit = document.getElementById('umurUnit')?.value || 'tahun';
@@ -618,10 +661,11 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         data.edukasi = {
-            hipertensi: form.querySelector('input[name="edu_hipertensi"]').checked,
-            dashDiet: form.querySelector('input[name="edu_dashDiet"]').checked,
-            aktivitas: form.querySelector('input[name="edu_aktivitas"]').checked,
-            alkohol: form.querySelector('input[name="edu_alkohol"]').checked
+            hipertensi: form.querySelector('input[name="edu_hipertensi"]')?.checked || false,
+            dashDiet: form.querySelector('input[name="edu_dashDiet"]')?.checked || false,
+            aktivitas: form.querySelector('input[name="edu_aktivitas"]')?.checked || false,
+            merokok: form.querySelector('input[name="edu_merokok"]')?.checked || false,
+            alkohol: form.querySelector('input[name="edu_alkohol"]')?.checked || false
         };
 
 
@@ -703,6 +747,11 @@ document.addEventListener('DOMContentLoaded', () => {
             komplikasiHT: data.komplikasiHT || [],
             penyakitPenyerta: data.penyakitPenyerta || '',
             obatAntihipertensi: data.obatAntihipertensi || '',
+            terapiSaatIni: data.terapiSaatIni || [],
+            terapiSaatIniLainnya: data.terapiSaatIniLainnya || '',
+            keteraturanObat: data.keteraturanObat || (data.minumObatHT === 'ya' ? 'teratur' : 'tidak_minum'),
+            kehamilan: data.kehamilan || 'tidak',
+            kontrasepsi: data.kontrasepsi || 'tidak',
             stress: data.stress || [],
             riwayatHT: data.riwayatHT,
             minumObatHT: data.minumObatHT,
@@ -1085,6 +1134,9 @@ window.handleDaftarWargaLaluSkrining = function() {
     // Set gender radio
     const genderRadio = form.querySelector(`input[name="jenisKelamin"][value="${newPatient.jenisKelamin}"]`);
     if (genderRadio) genderRadio.checked = true;
+    if (typeof window.updateFemaleHistoryVisibility === 'function') {
+        window.updateFemaleHistoryVisibility(newPatient.jenisKelamin);
+    }
 
     // Update Profile Card
     if (typeof updatePatientProfileCard === 'function') {
@@ -1157,4 +1209,52 @@ document.addEventListener('firestore-ready', () => {
     }
     console.log('✅ app.js: firestore-ready received, search ready.');
 });
+
+// ===== HELPER: Tampilkan/Sembunyikan Riwayat Kehamilan & Kontrasepsi (Khusus Perempuan) =====
+window.updateFemaleHistoryVisibility = function(gender) {
+    const section = document.getElementById('female-history-section');
+    const kehamilanEl = document.getElementById('kehamilan');
+    const kontrasepsiEl = document.getElementById('kontrasepsi');
+    if (!section) return;
+    if (gender === 'female') {
+        section.classList.remove('hidden');
+    } else {
+        section.classList.add('hidden');
+        if (kehamilanEl) kehamilanEl.value = 'tidak';
+        if (kontrasepsiEl) kontrasepsiEl.value = 'tidak';
+    }
+};
+
+// ===== HELPER: Modal Leaflet Modifikasi Gaya Hidup =====
+window.openLeafletModal = function() {
+    const modal = document.getElementById('leaflet-modal');
+    if (modal) modal.classList.remove('hidden');
+};
+
+window.printLeaflet = function() {
+    const content = document.getElementById('leaflet-printable-content');
+    if (!content) return;
+    const win = window.open('', '_blank', 'width=900,height=700');
+    if (!win) {
+        window.print();
+        return;
+    }
+    win.document.write(`
+        <!DOCTYPE html>
+        <html lang="id">
+        <head>
+            <meta charset="UTF-8">
+            <title>Leaflet Modifikasi Gaya Hidup — SiDini-Tensi</title>
+            <style>
+                body { font-family: 'Segoe UI', Arial, sans-serif; padding: 20px; color: #1e293b; }
+                @media print { body { padding: 0; } }
+            </style>
+        </head>
+        <body>${content.innerHTML}</body>
+        </html>
+    `);
+    win.document.close();
+    win.focus();
+    setTimeout(() => { win.print(); }, 400);
+};
 

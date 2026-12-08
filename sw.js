@@ -1,10 +1,11 @@
-const CACHE_NAME = 'sidini-tensi-v10';
+const CACHE_NAME = 'sidini-tensi-v11';
 const urlsToCache = [
   './',
   './index.html',
   './css/style.css',
   './js/app.js',
   './js/expertSystem.js',
+  './assets/LogoUnand.png',
   './assets/LogoKKN.png',
   './assets/LogoAgam.png',
   './assets/LogoNagariKotoTangah.png',
