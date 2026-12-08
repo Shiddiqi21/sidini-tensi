@@ -1,4 +1,4 @@
-const CACHE_NAME = 'sidini-tensi-v11';
+const CACHE_NAME = 'sidini-tensi-v12';
 const urlsToCache = [
   './',
   './index.html',

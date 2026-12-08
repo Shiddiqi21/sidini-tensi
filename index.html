@@ -11,7 +11,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="css/style.css?v=24">
+    <link rel="stylesheet" href="css/style.css?v=25">
     <script src="https://unpkg.com/@phosphor-icons/web"></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <script src="https://cdn.sheetjs.com/xlsx-0.20.0/package/dist/xlsx.full.min.js"></script>
@@ -177,47 +177,95 @@
         </div>
 
         <!-- Leaflet Modifikasi Gaya Hidup Section -->
-        <div class="leaflet-home-section" style="background: var(--bg-secondary); padding: 64px 0; border-top: 1px solid var(--border);">
+        <div class="leaflet-home-section">
             <div class="container">
                 <div class="section-title">
                     <h2><i class="ph-fill ph-heart-half"></i> Leaflet Modifikasi Gaya Hidup (Lifestyle)</h2>
                     <p>Panduan edukasi pengendalian hipertensi berbasis modifikasi gaya hidup sehat yang dapat dibaca dan dicetak untuk warga.</p>
                 </div>
-                <div class="leaflet-preview-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; max-width: 1100px; margin: 0 auto 28px auto;">
-                    <div class="feature-card" style="text-align: left; padding: 22px;">
-                        <div class="feature-icon" style="margin: 0 0 12px 0; width: 46px; height: 46px; font-size: 1.4rem;"><i class="ph-fill ph-bowl-food"></i></div>
-                        <h3 style="font-size: 1.05rem; margin-bottom: 6px;">1. Diet Sehat (DASH) & Batasi Garam</h3>
-                        <p style="font-size: 0.9rem;">Batasi garam <b>&lt; 5 gram/hari</b> (maks. 1 sendok teh). Perbanyak sayur, buah, kacang-kacangan; kurangi makanan bersantan, gorengan, dan olahan.</p>
+
+                <!-- Highlight Banner -->
+                <div class="leaflet-banner">
+                    <div class="leaflet-banner-text">
+                        <h3>Kendalikan Hipertensi dengan Gaya Hidup Sehat</h3>
+                        <p>Kombinasi pola makan DASH, olahraga teratur, bebas rokok, dan kepatuhan minum obat terbukti menurunkan tekanan darah secara signifikan serta mencegah stroke &amp; penyakit jantung.</p>
                     </div>
-                    <div class="feature-card" style="text-align: left; padding: 22px;">
-                        <div class="feature-icon" style="margin: 0 0 12px 0; width: 46px; height: 46px; font-size: 1.4rem;"><i class="ph-fill ph-person-simple-run"></i></div>
-                        <h3 style="font-size: 1.05rem; margin-bottom: 6px;">2. Aktivitas Fisik & Olahraga Rutin</h3>
-                        <p style="font-size: 0.9rem;">Lakukan olahraga aerobik intensitas sedang <b>&ge; 30 menit/hari, 5–7 kali/minggu</b> (jalan cepat, senam, bersepeda, berenang).</p>
-                    </div>
-                    <div class="feature-card" style="text-align: left; padding: 22px;">
-                        <div class="feature-icon" style="margin: 0 0 12px 0; width: 46px; height: 46px; font-size: 1.4rem;"><i class="ph-fill ph-scales"></i></div>
-                        <h3 style="font-size: 1.05rem; margin-bottom: 6px;">3. Jaga Berat Badan Ideal</h3>
-                        <p style="font-size: 0.9rem;">Pertahankan IMT normal Asia Pasifik (<b>18,5–22,9 kg/m&sup2;</b>). Penurunan BB bertahap 0,5–1 kg/minggu efektif menurunkan tekanan darah.</p>
-                    </div>
-                    <div class="feature-card" style="text-align: left; padding: 22px;">
-                        <div class="feature-icon" style="margin: 0 0 12px 0; width: 46px; height: 46px; font-size: 1.4rem;"><i class="ph-fill ph-prohibit"></i></div>
-                        <h3 style="font-size: 1.05rem; margin-bottom: 6px;">4. Stop Merokok & Hindari Alkohol</h3>
-                        <p style="font-size: 0.9rem;">Berhenti merokok total dan hindari paparan asap rokok (perokok pasif) serta minuman beralkohol untuk mencegah stroke & serangan jantung.</p>
-                    </div>
-                    <div class="feature-card" style="text-align: left; padding: 22px;">
-                        <div class="feature-icon" style="margin: 0 0 12px 0; width: 46px; height: 46px; font-size: 1.4rem;"><i class="ph-fill ph-smiley"></i></div>
-                        <h3 style="font-size: 1.05rem; margin-bottom: 6px;">5. Kelola Stres & Tidur Cukup</h3>
-                        <p style="font-size: 0.9rem;">Tidur 7–8 jam/hari, lakukan relaksasi, ibadah, hobi positif, dan jaga dukungan keluarga untuk menstabilkan tekanan darah.</p>
-                    </div>
-                    <div class="feature-card" style="text-align: left; padding: 22px;">
-                        <div class="feature-icon" style="margin: 0 0 12px 0; width: 46px; height: 46px; font-size: 1.4rem;"><i class="ph-fill ph-pill"></i></div>
-                        <h3 style="font-size: 1.05rem; margin-bottom: 6px;">6. Keteraturan Minum Obat & Target TD</h3>
-                        <p style="font-size: 0.9rem;">Minum obat antihipertensi teratur sesuai anjuran dokter. <b>Target TD &lt; 140/90 mmHg tercapai dalam 3 bulan</b> dengan kontrol rutin.</p>
+                    <div class="leaflet-key-metrics">
+                        <div class="leaflet-metric-pill">
+                            <strong>&lt; 5g / hari</strong>
+                            <span>Batas Garam (1 sdt)</span>
+                        </div>
+                        <div class="leaflet-metric-pill">
+                            <strong>&ge; 150 mnt</strong>
+                            <span>Olahraga / Minggu</span>
+                        </div>
+                        <div class="leaflet-metric-pill">
+                            <strong>&lt; 140/90</strong>
+                            <span>Target TD (3 Bulan)</span>
+                        </div>
                     </div>
                 </div>
+
+                <!-- 6 Pillar Cards -->
+                <div class="leaflet-cards-grid">
+                    <div class="leaflet-card" style="--card-accent: #0f766e; --card-accent-bg: rgba(15, 118, 110, 0.1);">
+                        <div class="leaflet-card-head">
+                            <div class="leaflet-card-icon"><i class="ph-fill ph-bowl-food"></i></div>
+                            <span class="leaflet-impact-badge">&darr; 5–11 mmHg</span>
+                        </div>
+                        <h4>1. Diet Sehat (DASH) &amp; Batasi Garam</h4>
+                        <p>Batasi garam <b>&lt; 5 gram/hari</b> (maks. 1 sendok teh). Perbanyak sayur, buah segar, ikan, dan kacang-kacangan; kurangi makanan bersantan kental, gorengan, serta makanan instan/kaleng.</p>
+                    </div>
+
+                    <div class="leaflet-card" style="--card-accent: #2563eb; --card-accent-bg: rgba(37, 99, 235, 0.1);">
+                        <div class="leaflet-card-head">
+                            <div class="leaflet-card-icon"><i class="ph-fill ph-person-simple-run"></i></div>
+                            <span class="leaflet-impact-badge">&darr; 5–8 mmHg</span>
+                        </div>
+                        <h4>2. Aktivitas Fisik &amp; Olahraga Rutin</h4>
+                        <p>Lakukan olahraga aerobik intensitas sedang <b>&ge; 30 menit/hari, 5–7 kali/minggu</b> seperti jalan cepat, senam hipertensi, bersepeda, atau berenang.</p>
+                    </div>
+
+                    <div class="leaflet-card" style="--card-accent: #d97706; --card-accent-bg: rgba(217, 119, 6, 0.12);">
+                        <div class="leaflet-card-head">
+                            <div class="leaflet-card-icon"><i class="ph-fill ph-scales"></i></div>
+                            <span class="leaflet-impact-badge">&darr; 1 mmHg / kg</span>
+                        </div>
+                        <h4>3. Jaga Berat Badan Ideal</h4>
+                        <p>Pertahankan IMT normal Asia Pasifik (<b>18,5–22,9 kg/m&sup2;</b>). Penurunan berat badan bertahap 0,5–1 kg/minggu efektif membantu menurunkan tekanan darah.</p>
+                    </div>
+
+                    <div class="leaflet-card" style="--card-accent: #dc2626; --card-accent-bg: rgba(220, 38, 38, 0.1);">
+                        <div class="leaflet-card-head">
+                            <div class="leaflet-card-icon"><i class="ph-fill ph-prohibit"></i></div>
+                            <span class="leaflet-impact-badge">0 Rokok &amp; Alkohol</span>
+                        </div>
+                        <h4>4. Stop Merokok &amp; Hindari Alkohol</h4>
+                        <p>Berhenti merokok total dan hindari paparan asap rokok (perokok pasif) serta minuman beralkohol untuk melindungi pembuluh darah dan mencegah stroke &amp; serangan jantung.</p>
+                    </div>
+
+                    <div class="leaflet-card" style="--card-accent: #7c3aed; --card-accent-bg: rgba(124, 58, 237, 0.1);">
+                        <div class="leaflet-card-head">
+                            <div class="leaflet-card-icon"><i class="ph-fill ph-smiley"></i></div>
+                            <span class="leaflet-impact-badge">Tidur 7–8 Jam</span>
+                        </div>
+                        <h4>5. Kelola Stres &amp; Istirahat Cukup</h4>
+                        <p>Tidur cukup 7–8 jam setiap malam, lakukan relaksasi pernapasan, ibadah, hobi positif, dan jaga dukungan keluarga untuk menstabilkan tekanan darah.</p>
+                    </div>
+
+                    <div class="leaflet-card" style="--card-accent: #702A1F; --card-accent-bg: rgba(112, 42, 31, 0.1);">
+                        <div class="leaflet-card-head">
+                            <div class="leaflet-card-icon"><i class="ph-fill ph-pill"></i></div>
+                            <span class="leaflet-impact-badge">Target 3 Bulan</span>
+                        </div>
+                        <h4>6. Keteraturan Minum Obat &amp; Kontrol</h4>
+                        <p>Minum obat antihipertensi secara teratur sesuai resep dokter meski tanpa keluhan. <b>Target TD &lt; 140/90 mmHg tercapai dalam 3 bulan</b> dengan kontrol rutin.</p>
+                    </div>
+                </div>
+
                 <div style="text-align: center;">
-                    <button class="btn btn-primary btn-lg" onclick="openLeafletModal()">
-                        <i class="ph-bold ph-file-text"></i> Buka & Cetak Leaflet Lengkap
+                    <button class="btn btn-primary btn-lg" onclick="openLeafletModal()" style="box-shadow: 0 8px 20px rgba(112, 42, 31, 0.25);">
+                        <i class="ph-bold ph-book-open-text"></i> Buka &amp; Cetak Brosur Leaflet Lengkap
                     </button>
                 </div>
             </div>
@@ -1418,83 +1466,152 @@
 
     <!-- Modal Leaflet Modifikasi Gaya Hidup -->
     <div id="leaflet-modal" class="modal hidden">
-        <div class="modal-content" style="max-width: 820px;">
+        <div class="modal-content" style="max-width: 880px;">
             <div class="modal-header">
-                <h3><i class="ph-fill ph-book-open-text" style="color: var(--primary);"></i> Leaflet Modifikasi Gaya Hidup (Lifestyle)</h3>
+                <h3><i class="ph-fill ph-book-open-text" style="color: var(--primary);"></i> Brosur Leaflet Modifikasi Gaya Hidup</h3>
                 <button class="btn-close" onclick="document.getElementById('leaflet-modal').classList.add('hidden')"><i class="ph-bold ph-x"></i></button>
             </div>
-            <div class="modal-body" id="leaflet-printable-content" style="max-height: 70vh; overflow-y: auto; line-height: 1.6;">
-                <div style="text-align: center; padding: 16px; background: linear-gradient(135deg, #0f766e 0%, #115e59 100%); color: white; border-radius: 12px; margin-bottom: 18px;">
-                    <div style="display: flex; justify-content: center; align-items: center; gap: 12px; margin-bottom: 10px;">
-                        <img src="assets/LogoUnand.png" alt="UNAND" style="height: 36px; background: white; padding: 3px; border-radius: 6px;">
-                        <img src="assets/LogoKKN.png" alt="KKN" style="height: 36px; background: white; padding: 3px; border-radius: 6px;">
-                        <img src="assets/LogoPuskesmas.png" alt="Puskesmas" style="height: 36px; background: white; padding: 3px; border-radius: 6px;">
+            <div class="modal-body" id="leaflet-printable-content" style="max-height: 74vh; overflow-y: auto;">
+                <!-- Masthead -->
+                <div class="brochure-masthead">
+                    <div class="brochure-logos-pill">
+                        <img src="assets/LogoUnand.png" alt="UNAND">
+                        <img src="assets/LogoKKN.png" alt="KKN">
+                        <img src="assets/LogoAgam.png" alt="Agam">
+                        <img src="assets/LogoNagariKotoTangah.png" alt="Nagari">
+                        <img src="assets/LogoPuskesmas.png" alt="Puskesmas">
                     </div>
-                    <h2 style="margin: 0; font-size: 1.35rem; color: white;">PANDUAN MODIFIKASI GAYA HIDUP</h2>
-                    <p style="margin: 4px 0 0 0; font-size: 0.92rem; opacity: 0.92;">Pencegahan &amp; Pengendalian Hipertensi — SiDini-Tensi Nagari Koto Tangah</p>
+                    <div><span class="brochure-kicker">Edukasi Kesehatan Masyarakat &bull; SiDini-Tensi</span></div>
+                    <h2>PANDUAN MODIFIKASI GAYA HIDUP HIPERTENSI</h2>
+                    <p>Langkah Praktis Mengendalikan Tekanan Darah &amp; Mencegah Komplikasi &mdash; Nagari Koto Tangah, Kab. Agam</p>
                 </div>
 
-                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 14px;">
-                    <div style="background: #f0fdfa; border-left: 4px solid #0f766e; padding: 14px; border-radius: 8px;">
-                        <h4 style="margin: 0 0 6px 0; color: #0f766e;">1. Diet Sehat (DASH) &amp; Batasi Garam</h4>
-                        <ul style="margin: 0; padding-left: 18px; font-size: 0.9rem;">
-                            <li>Batasi garam <b>&lt; 5 gram/hari</b> (maksimal 1 sendok teh per hari).</li>
+                <!-- Summary Strip -->
+                <div class="brochure-summary-strip">
+                    <div class="brochure-stat-box">
+                        <strong>&lt; 5 gram / hari</strong>
+                        <span>Batas Garam Maksimal (1 Sendok Teh)</span>
+                    </div>
+                    <div class="brochure-stat-box">
+                        <strong>&ge; 150 menit / minggu</strong>
+                        <span>Aktivitas Fisik &amp; Olahraga Aerobik</span>
+                    </div>
+                    <div class="brochure-stat-box">
+                        <strong>&lt; 140/90 mmHg</strong>
+                        <span>Target Tekanan Darah dalam 3 Bulan</span>
+                    </div>
+                </div>
+
+                <!-- 6 Pillars -->
+                <div class="brochure-grid">
+                    <div class="brochure-pillar" style="--pillar-color: #0f766e; --pillar-bg: rgba(15, 118, 110, 0.1);">
+                        <div class="brochure-pillar-header">
+                            <span class="brochure-pillar-num">1</span>
+                            <h4>Diet Sehat (DASH) &amp; Batasi Garam</h4>
+                        </div>
+                        <ul>
+                            <li>Batasi garam <b>&lt; 5 gram/hari</b> (maksimal 1 sendok teh/hari).</li>
                             <li>Perbanyak sayur, buah segar, biji-bijian utuh, dan ikan.</li>
                             <li>Kurangi makanan bersantan kental, gorengan, makanan kaleng/instan, dan jeroan.</li>
-                            <li><i>Estimasi penurunan tekanan darah sistolik: 5–11 mmHg.</i></li>
                         </ul>
+                        <div class="brochure-pillar-tip">Manfaat: Estimasi penurunan sistolik 5–11 mmHg</div>
                     </div>
 
-                    <div style="background: #eff6ff; border-left: 4px solid #2563eb; padding: 14px; border-radius: 8px;">
-                        <h4 style="margin: 0 0 6px 0; color: #1d4ed8;">2. Aktivitas Fisik dan Olahraga Teratur</h4>
-                        <ul style="margin: 0; padding-left: 18px; font-size: 0.9rem;">
-                            <li>Olahraga aerobik intensitas sedang minimal <b>30 menit/hari, 5–7 kali/minggu</b> (total 150 menit/minggu).</li>
-                            <li>Contoh: jalan cepat, jogging ringan, senam lansia/hipertensi, bersepeda, berenang.</li>
-                            <li>Kurangi duduk/rebahan terlalu lama.</li>
-                            <li><i>Estimasi penurunan tekanan darah sistolik: 5–8 mmHg.</i></li>
+                    <div class="brochure-pillar" style="--pillar-color: #2563eb; --pillar-bg: rgba(37, 99, 235, 0.1);">
+                        <div class="brochure-pillar-header">
+                            <span class="brochure-pillar-num">2</span>
+                            <h4>Aktivitas Fisik dan Olahraga Teratur</h4>
+                        </div>
+                        <ul>
+                            <li>Olahraga aerobik intensitas sedang <b>&ge; 30 menit/hari, 5–7 kali/minggu</b>.</li>
+                            <li>Pilihan: jalan cepat, jogging ringan, senam lansia/hipertensi, bersepeda, berenang.</li>
+                            <li>Kurangi kebiasaan duduk atau rebahan terlalu lama.</li>
                         </ul>
+                        <div class="brochure-pillar-tip">Manfaat: Estimasi penurunan sistolik 5–8 mmHg</div>
                     </div>
 
-                    <div style="background: #fefce8; border-left: 4px solid #ca8a04; padding: 14px; border-radius: 8px;">
-                        <h4 style="margin: 0 0 6px 0; color: #a16207;">3. Pertahankan Berat Badan Ideal</h4>
-                        <ul style="margin: 0; padding-left: 18px; font-size: 0.9rem;">
+                    <div class="brochure-pillar" style="--pillar-color: #d97706; --pillar-bg: rgba(217, 119, 6, 0.12);">
+                        <div class="brochure-pillar-header">
+                            <span class="brochure-pillar-num">3</span>
+                            <h4>Pertahankan Berat Badan Ideal</h4>
+                        </div>
+                        <ul>
                             <li>Target IMT normal Asia Pasifik: <b>18,5 – 22,9 kg/m&sup2;</b>.</li>
-                            <li>Jika gemuk/obesitas, turunkan BB secara bertahap (0,5–1 kg/minggu).</li>
-                            <li><i>Setiap penurunan 1 kg berat badan dapat menurunkan TD sekitar 1 mmHg.</i></li>
+                            <li>Jika gemuk/obesitas, turunkan berat badan bertahap 0,5–1 kg/minggu.</li>
+                            <li>Atur porsi makan seimbang &amp; hindari camilan tinggi gula/lemak.</li>
                         </ul>
+                        <div class="brochure-pillar-tip">Manfaat: Tiap turun 1 kg BB &approx; turun 1 mmHg TD</div>
                     </div>
 
-                    <div style="background: #fef2f2; border-left: 4px solid #dc2626; padding: 14px; border-radius: 8px;">
-                        <h4 style="margin: 0 0 6px 0; color: #b91c1c;">4. Berhenti Merokok &amp; Hindari Alkohol</h4>
-                        <ul style="margin: 0; padding-left: 18px; font-size: 0.9rem;">
-                            <li>Berhenti merokok secara total dan hindari paparan asap rokok (perokok pasif).</li>
-                            <li>Nikotin merusak pembuluh darah dan melipatgandakan risiko stroke &amp; serangan jantung.</li>
-                            <li>Hentikan konsumsi minuman beralkohol.</li>
+                    <div class="brochure-pillar" style="--pillar-color: #dc2626; --pillar-bg: rgba(220, 38, 38, 0.1);">
+                        <div class="brochure-pillar-header">
+                            <span class="brochure-pillar-num">4</span>
+                            <h4>Berhenti Merokok &amp; Hindari Alkohol</h4>
+                        </div>
+                        <ul>
+                            <li>Berhenti merokok total &amp; hindari paparan asap rokok (perokok pasif).</li>
+                            <li>Nikotin merusak dinding pembuluh darah &amp; memicu stroke serta serangan jantung.</li>
+                            <li>Hentikan konsumsi minuman beralkohol sepenuhnya.</li>
                         </ul>
+                        <div class="brochure-pillar-tip">Manfaat: Menurunkan risiko stroke &amp; jantung secara drastis</div>
                     </div>
 
-                    <div style="background: #f5f3ff; border-left: 4px solid #7c3aed; padding: 14px; border-radius: 8px;">
-                        <h4 style="margin: 0 0 6px 0; color: #6d28d9;">5. Kelola Stres &amp; Istirahat Cukup</h4>
-                        <ul style="margin: 0; padding-left: 18px; font-size: 0.9rem;">
-                            <li>Tidur cukup 7–8 jam setiap malam.</li>
-                            <li>Lakukan relaksasi pernapasan, ibadah, rekreasi ringan, dan berbagi cerita dengan keluarga.</li>
-                            <li>Hindari stres berkepanjangan yang memicu lonjakan tekanan darah.</li>
+                    <div class="brochure-pillar" style="--pillar-color: #7c3aed; --pillar-bg: rgba(124, 58, 237, 0.1);">
+                        <div class="brochure-pillar-header">
+                            <span class="brochure-pillar-num">5</span>
+                            <h4>Kelola Stres &amp; Istirahat Cukup</h4>
+                        </div>
+                        <ul>
+                            <li>Tidur berkualitas <b>7–8 jam</b> setiap malam.</li>
+                            <li>Lakukan relaksasi pernapasan dalam, ibadah, rekreasi ringan, dan hobi positif.</li>
+                            <li>Jaga komunikasi &amp; dukungan keluarga untuk menghindari stres berkepanjangan.</li>
                         </ul>
+                        <div class="brochure-pillar-tip">Manfaat: Membantu menstabilkan denyut jantung &amp; tensi</div>
                     </div>
 
-                    <div style="background: #ecfdf5; border-left: 4px solid #059669; padding: 14px; border-radius: 8px;">
-                        <h4 style="margin: 0 0 6px 0; color: #047857;">6. Keteraturan Minum Obat &amp; Kontrol Rutin</h4>
-                        <ul style="margin: 0; padding-left: 18px; font-size: 0.9rem;">
-                            <li>Minum obat antihipertensi <b>secara teratur setiap hari</b> sesuai resep dokter meski tanpa keluhan.</li>
-                            <li><b>Target Tekanan Darah: &lt; 140/90 mmHg tercapai dalam waktu 3 bulan.</b></li>
-                            <li>Waspadai obat bebas/terapi tertentu (kortikosteroid, dekongestan hidung, anti-nyeri) dan konsultasikan ke dokter.</li>
+                    <div class="brochure-pillar" style="--pillar-color: #702A1F; --pillar-bg: rgba(112, 42, 31, 0.1);">
+                        <div class="brochure-pillar-header">
+                            <span class="brochure-pillar-num">6</span>
+                            <h4>Keteraturan Minum Obat &amp; Kontrol Rutin</h4>
+                        </div>
+                        <ul>
+                            <li>Minum obat antihipertensi <b>teratur setiap hari</b> sesuai resep meski tanpa keluhan.</li>
+                            <li><b>Target TD &lt; 140/90 mmHg tercapai dalam waktu 3 bulan.</b></li>
+                            <li>Konsultasikan obat lain (kortikosteroid, dekongestan hidung, anti-nyeri, pil KB) ke dokter.</li>
                         </ul>
+                        <div class="brochure-pillar-tip">Ingat: Jangan berhenti minum obat tanpa anjuran dokter</div>
                     </div>
                 </div>
 
-                <div style="margin-top: 16px; padding: 12px 16px; background: #fff7ed; border: 1px solid #fdba74; border-radius: 8px; font-size: 0.88rem; color: #9a3412;">
-                    <b><i class="ph-fill ph-warning-circle"></i> Kapan Harus Segera ke IGD / Faskes?</b><br>
-                    Jika tekanan darah &ge; 180/120 mmHg, atau disertai sakit kepala hebat, nyeri dada, sesak napas, pandangan kabur, kelemahan anggota gerak/bicara pelo, atau ibu hamil dengan TD &ge; 160/110 mmHg.
+                <!-- Do & Don't Quick Guide -->
+                <div class="brochure-dodont">
+                    <div class="brochure-do">
+                        <h5><i class="ph-fill ph-check-circle"></i> Dianjurkan (Perbanyak)</h5>
+                        <p>Sayur hijau, buah segar (pisang, pepaya, jeruk), ikan, tahu/tempe, air putih cukup, olahraga rutin, dan cek tensi berkala di Puskesmas/Posbindu.</p>
+                    </div>
+                    <div class="brochure-dont">
+                        <h5><i class="ph-fill ph-x-circle"></i> Dibatasi / Hindari</h5>
+                        <p>Garam berlebih, ikan asin, mie instan, makanan kaleng, gulai bersantan pekat, gorengan, jeroan, rokok (aktif/pasif), alkohol, dan begadang.</p>
+                    </div>
+                </div>
+
+                <!-- Emergency Red Box -->
+                <div class="brochure-emergency">
+                    <div class="brochure-emergency-title">
+                        <i class="ph-fill ph-siren"></i> Kapan Harus Segera ke IGD / Fasilitas Kesehatan?
+                    </div>
+                    <div class="brochure-danger-chips">
+                        <span class="brochure-danger-chip">TD &ge; 180/120 mmHg</span>
+                        <span class="brochure-danger-chip">Sakit Kepala Hebat</span>
+                        <span class="brochure-danger-chip">Nyeri Dada / Sesak Napas</span>
+                        <span class="brochure-danger-chip">Pandangan Kabur Mendadak</span>
+                        <span class="brochure-danger-chip">Bicara Pelo / Lemah Separuh Badan</span>
+                        <span class="brochure-danger-chip">Ibu Hamil TD &ge; 160/110 mmHg</span>
+                    </div>
+                </div>
+
+                <div class="brochure-footer-note">
+                    Disusun oleh Tim KKN Universitas Andalas &mdash; Sistem SiDini-Tensi Nagari Koto Tangah, Kab. Agam (2026)
                 </div>
             </div>
             <div style="display: flex; justify-content: flex-end; gap: 10px; padding: 16px 24px; border-top: 1px solid var(--border);">
@@ -1560,7 +1677,7 @@
     <script src="js/firebase-config.js?v=30"></script>
     <script src="js/database.js?v=30"></script>
     <script src="js/expertSystem.js?v=30"></script>
-    <script src="js/app.js?v=30"></script>
+    <script src="js/app.js?v=31"></script>
     <script src="js/dashboard.js?v=30"></script>
     <script src="js/admin.js?v=30"></script>
     

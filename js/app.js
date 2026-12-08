@@ -1234,19 +1234,25 @@ window.openLeafletModal = function() {
 window.printLeaflet = function() {
     const content = document.getElementById('leaflet-printable-content');
     if (!content) return;
-    const win = window.open('', '_blank', 'width=900,height=700');
+    const win = window.open('', '_blank', 'width=960,height=780');
     if (!win) {
         window.print();
         return;
     }
+    const baseHref = window.location.href.replace(/[^/]*$/, '');
     win.document.write(`
         <!DOCTYPE html>
         <html lang="id">
         <head>
             <meta charset="UTF-8">
+            <base href="${baseHref}">
             <title>Leaflet Modifikasi Gaya Hidup — SiDini-Tensi</title>
+            <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet">
+            <link rel="stylesheet" href="css/style.css?v=25">
+            <script src="https://unpkg.com/@phosphor-icons/web"></script>
             <style>
-                body { font-family: 'Segoe UI', Arial, sans-serif; padding: 20px; color: #1e293b; }
+                body { font-family: 'Outfit', sans-serif; padding: 20px; background: #fff; color: #2D1810; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+                @page { size: A4; margin: 12mm; }
                 @media print { body { padding: 0; } }
             </style>
         </head>
@@ -1255,6 +1261,6 @@ window.printLeaflet = function() {
     `);
     win.document.close();
     win.focus();
-    setTimeout(() => { win.print(); }, 400);
+    setTimeout(() => { win.print(); }, 700);
 };
 
